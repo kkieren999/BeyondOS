@@ -1,0 +1,16 @@
+# Build outputs and local dependencies
+dist/
+node_modules/
+coverage/
+test-results/
+playwright-report/
+*.ipk
+
+# Editors and local configuration
+.DS_Store
+.env
+.env.*
+.vscode/
+*.pem
+*.key
+*.log
