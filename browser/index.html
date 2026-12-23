@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https:; media-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; img-src 'self' data:; font-src 'self'; frame-src https:; media-src https: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Beyond Browser</title>
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="icons.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="filter.js"></script>
+  <script defer src="stream-rules.js"></script>
   <script defer src="network.js"></script>
+  <script defer src="playlist.js"></script>
+  <script defer src="hls.light.min.js"></script>
+  <script defer src="stream.js"></script>
   <script defer src="player.js"></script>
   <script defer src="browser.js"></script>
 </head>
@@ -34,6 +38,7 @@
       </div>
       <nav id="shortcuts" aria-label="Shortcuts"></nav>
     </div>
+    <button id="shieldTest"><i class="icon i-ShieldCheck"></i>Check protection</button>
     <button id="tour"><i class="icon i-Info"></i>Quick tour</button>
   </main>
   <main id="viewer" hidden>

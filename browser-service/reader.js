@@ -3,6 +3,7 @@
 const { Parser } = require('htmlparser2');
 const { destination, MAX_BYTES, TOO_LARGE, ReaderError, BlockedDomain } = require('./policy');
 const { fetchText } = require('./transport');
+const { collectSources } = require('./sources');
 
 const ACTIVE = new Set(['script', 'iframe', 'frame', 'object', 'embed', 'dialog']);
 const HIDE = new Set(['style', 'noscript', 'template', 'svg', 'canvas', 'audio',
@@ -11,6 +12,14 @@ const BREAK = new Set(['address', 'article', 'aside', 'blockquote', 'br', 'dd', 
   'dl', 'dt', 'figcaption', 'figure', 'footer', 'header', 'hr', 'li', 'main', 'nav',
   'ol', 'p', 'pre', 'section', 'table', 'td', 'th', 'tr', 'ul']);
 const AD = /(?:^|[\s_-])(?:ad|ads|advert|advertisement|adslot|adsbygoogle|sponsored|popup)(?:$|[\s_-])/i;
+const BREAK_OR_OVERLAY = /(?:^|[\s_-])(?:(?:pre|mid|post)[-_]?roll|adplayer|adbreak|pop[-_]?up|popunder|interstitial|overlay|modal)(?:$|[\s_-])/i;
+
+function promotion(attrs) {
+  return AD.test(attrs.class || '') || AD.test(attrs.id || '') || AD.test(attrs['aria-label'] || '') ||
+    BREAK_OR_OVERLAY.test(attrs.class || '') || BREAK_OR_OVERLAY.test(attrs.id || '') ||
+    attrs['data-ad-slot'] !== undefined || attrs['data-ad'] !== undefined || /\bsponsored\b/i.test(attrs.rel || '') ||
+    attrs['aria-modal'] === 'true' || attrs.role === 'dialog' || attrs.role === 'alertdialog';
+}
 
 function clean(text) {
   return text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '')
@@ -35,6 +44,7 @@ function linkTarget(href, base) {
 function parse(html, input, type = 'text/html') {
   if (Buffer.byteLength(html) > MAX_BYTES) throw new ReaderError(TOO_LARGE);
   const base = destination(input);
+  const media = collectSources(base.href, clean);
   const blocks = [];
   let title = '';
   let blocked = 0;
@@ -86,22 +96,24 @@ function parse(html, input, type = 'text/html') {
         if (++depth > 128 || ++elements > 20000) {
           throw new ReaderError('This page is too complex for the reader.');
         }
+        const advert = promotion(attrs);
+        const invisible = attrs.hidden !== undefined || attrs['aria-hidden'] === 'true';
+        const inactive = ACTIVE.has(tag) || invisible || tag === 'title' || (HIDE.has(tag) && tag !== 'video');
+        const target = tag === 'a' && !hidden && !inactive && !advert ? linkTarget(attrs.href, base.href) : null;
+        const suppressed = media.open(tag, attrs, depth, inactive, advert || target === false);
         if (hidden) return;
-        const advert = AD.test(attrs.class || '') || AD.test(attrs.id || '') ||
-          AD.test(attrs['aria-label'] || '') || attrs['data-ad-slot'] !== undefined;
         const refresh = tag === 'meta' && /^refresh$/i.test(attrs['http-equiv']);
         if (ACTIVE.has(tag) || advert || refresh) {
           // Count each discarded subtree once. This is not a network request count.
           blocked++;
           hidden = depth;
-        } else if (HIDE.has(tag) || attrs.hidden !== undefined || attrs['aria-hidden'] === 'true') {
+        } else if (HIDE.has(tag) || invisible) {
           hidden = depth;
         } else if (tag === 'title') {
           inTitle = true;
         } else if (tag === 'a') {
           flush();
-          const target = budget ? linkTarget(attrs.href, base.href) : null;
-          if (target === false) {
+          if (target === false || suppressed) {
             // Discard the promotional label as well as the blocked destination.
             blocked++;
             hidden = depth;
@@ -125,6 +137,7 @@ function parse(html, input, type = 'text/html') {
         }
       },
       onclosetag(tag) {
+        media.close(depth);
         if (hidden) {
           if (hidden === depth) hidden = 0;
         } else if (tag === 'title') {
@@ -147,7 +160,7 @@ function parse(html, input, type = 'text/html') {
   }
 
   title = clean(title).slice(0, 160).replace(/[\ud800-\udbff]$/, '') || base.hostname;
-  return { returnValue: true, url: base.href, title, blocks, blocked };
+  return media.attach({ returnValue: true, url: base.href, title, blocks, blocked });
 }
 
 async function read(input) {

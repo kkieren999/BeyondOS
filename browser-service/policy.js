@@ -3,6 +3,7 @@
 const { URL } = require('url');
 const { isIPv4 } = require('net');
 const filter = require('../browser/filter');
+const rules = require('../browser/stream-rules');
 
 class ReaderError extends Error {
   constructor(text) {
@@ -36,7 +37,9 @@ function destination(input, base) {
   if (url.protocol !== 'https:' || url.port || url.username || url.password ||
       url.href.length > 2048 || host.length > 253 || !/\.[a-z][a-z0-9-]*$/.test(host) ||
       !host.split('.').every(label => LABEL.test(label)) || LOCAL.test(host)) throw new ReaderError(invalid);
-  if (filter.blocked(host)) throw new BlockedDomain('This site is on the ad and tracker blocklist.');
+  if (filter.blocked(host) || rules.blocked(url)) {
+    throw new BlockedDomain('This address is on the ad and tracker blocklist.');
+  }
   return url;
 }
 

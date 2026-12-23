@@ -11,11 +11,15 @@ function data(file) {
 }
 const css = ['icons.css', 'style.css'].map(read).join('\n')
   .replace(/url\((assets\/[\w.-]+)\)/g, (_, file) => 'url(' + data(file) + ')');
-const scripts = ['filter.js', 'network.js', 'player.js', 'browser.js'].map(read).join('\n');
+const scripts = Array.from(read('index.html').matchAll(/<script defer src="([\w.-]+)"><\/script>/g),
+  ([, file]) => file === 'hls.light.min.js'
+    ? fs.readFileSync(require.resolve('hls.js/dist/hls.light.min.js'), 'utf8').replace(/\r\n/g, '\n')
+    : read(file)).join('\n');
+if (/<\/script/i.test(scripts)) throw new Error('Unsafe closing tag in inline script');
 const hash = source => "'sha256-" + createHash('sha256').update(source).digest('base64') + "'";
-const csp = "default-src 'none'; img-src data:; font-src data:; frame-src https:; media-src https:; script-src " +
+const csp = "default-src 'none'; img-src data:; font-src data:; frame-src https:; media-src https: blob:; connect-src https:; script-src " +
   hash(scripts) + "; style-src " + hash(css) + "; base-uri 'none'; form-action 'none'";
-const notices = ['assets/inter-LICENSE.txt', 'assets/lucide-LICENSE.txt', 'filters-LICENSE.txt']
+const notices = ['assets/inter-LICENSE.txt', 'assets/lucide-LICENSE.txt', 'filters-LICENSE.txt', 'hls-LICENSE.txt']
   .map(read).join('\n').replace(/--/g, '—');
 const html = read('index.html')
   .replace(/content="default-src [^"]*"/, 'content="' + csp + '"')

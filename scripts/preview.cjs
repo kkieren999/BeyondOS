@@ -16,6 +16,13 @@ function reply(res, status, payload) {
 
 function serveFile(name, res) {
   if (name === '/browser') return res.writeHead(308, { Location: '/browser/' }).end();
+  if (name === '/browser/hls.light.min.js') {
+    try {
+      const file = require.resolve('hls.js/dist/hls.light.min.js');
+      res.writeHead(200, { 'Content-Type': 'text/javascript' });
+      return fs.createReadStream(file).on('error', () => res.destroy()).pipe(res);
+    } catch { return res.writeHead(404).end(); }
+  }
   const root = name.startsWith('/browser/') ? browser : launcher;
   if (root === browser) name = name.slice('/browser'.length);
   const file = path.resolve(root, '.' + (name === '/' ? '/index.html' : name));

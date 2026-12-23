@@ -99,3 +99,24 @@ section h1 { font-size:2.05rem; margin:0 }
 .player h1 { max-width:85%; overflow-wrap:anywhere; max-height:13.5rem; overflow:hidden }
 .player p { max-width:50rem; color:#b8ced3; font-size:1.4rem; line-height:1.5 }
 .player .primary { margin:0 0 1rem }
+#shieldTest { position:absolute; right:3.8rem; bottom:2.85rem; font-size:1.14rem; padding:.36rem .5rem; text-shadow:0 .15rem .5rem #000 }
+#shieldTest i { margin-right:.58rem }
+#toolbar #change.playing { opacity:1; color:var(--mint); background:#153834; font-weight:580 }
+.streams { margin:1rem 0 2.2rem; border-radius:1.4rem; border:1px solid #8feeda55; padding:1.3rem 1.5rem; background:#0f2b30 }
+.streamTitle,.streamCard { display:flex; align-items:center }
+.streamTitle { color:var(--mint); font-size:1.35rem; margin:0 .3rem 1rem }
+.streamTitle i { margin-right:.72rem }
+.streamTitle small { margin-left:auto; color:#cbdddf }
+.streamCard { text-align:left; border-radius:1rem; padding:1rem 1.3rem; background:#1b4245; width:100%; justify-content:flex-start }
+.streamCard+.streamCard { margin-top:.7rem }
+.streamCard span,.streamCard small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block }
+.streamCard small { font-size:1.1rem; color:#b9cbcc }
+.streamCard strong { padding:.36rem .72rem; color:#072e31; background:var(--mint); border-radius:.46rem; font-size:1rem; margin-right:1.3rem }
+.streamCard i { margin-left:auto }
+.timeline { display:flex; margin-top:1.6rem }
+.timeline div { flex:1; text-align:center; border-radius:.8rem; padding:1.12rem 0; background:#164439; color:var(--mint) }
+.timeline .skipped { color:#ffce96; background:#443435 }
+.timeline div+div { margin-left:.4rem }
+.timeline span { color:white; display:block; padding-top:.3rem; font-size:1.14rem; font-weight:580 }
+.timeline small { margin-top:.1rem }
+#panel .timeline+h2 { font-size:1.66rem; margin:1.55rem 0 .65rem }

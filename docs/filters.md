@@ -5,9 +5,15 @@ ad and analytics hosts. A rule for `doubleclick.net` covers that host and
 `ads.doubleclick.net`. It does not match `notdoubleclick.net` or text in a
 query string. A rule for `pixel.facebook.com` leaves `facebook.com` alone.
 
-Only requests that pass through this check are filtered. The list cannot
-inspect resources loaded inside a third-party frame, remove ads served by
-a permitted host, or distinguish an advert from the rest of a video.
+The shared [path rules](../browser/stream-rules.js) also recognise ad endpoints,
+tracking pixels, pop-under scripts, VAST and VMAP requests, and marked
+advertising segments on otherwise useful hosts. Matching uses the path.
+Signed query parameters, search terms and fragments remain untouched.
+For example, `/ads/clip.ts` is filtered and `/adventure/clip.ts` is allowed.
+
+Only requests that pass through these checks are filtered. Reader and
+protected HLS use both checks. Site view can only check the initial address.
+Blocking cannot separate an unmarked ad encoded into an ordinary video.
 The TV never downloads rules or sends browsing data to the list providers.
 
 ## Updating the snapshot

@@ -8,7 +8,7 @@ A quiet, remote-friendly launcher for LG webOS TVs. Pin up to six apps, name you
 
 ## Beyond Browser
 
-[Beyond Browser 0.1.0](docs/browser.md) is a separate TV app with Reader, sandboxed Site view, bookmarks, direct video playback and a local ad and tracker list. Reader removes scripts and many ads. Interactive sites can still show ads inside the page. Install the browser on its own or open it through **All apps → Beyond Browser** in this launcher.
+[Beyond Browser 0.2.0](docs/browser.md) adds protected playback. Reader finds video links published in the page and removes site scripts and many overlays. The player filters marked ad breaks and known advertising URLs in supported HLS videos. Select **Check protection** on Home to test it locally. Interactive sites can still show ads inside Site view. Install the browser on its own or open it through **All apps → Beyond Browser** in this launcher.
 
 ![Beyond Browser home screen](docs/browser.jpg)
 
@@ -50,7 +50,7 @@ Build outputs are in `dist/`.
 | App | TV package | Computer preview |
 | --- | --- | --- |
 | BeyondOS | `io.github.kkieren999.beyondos_0.2.0_all.ipk` | `BeyondOS-preview.html` |
-| Beyond Browser | `io.github.kkieren999.beyondbrowser_0.1.0_all.ipk` | `Beyond-Browser-preview.html` |
+| Beyond Browser | `io.github.kkieren999.beyondbrowser_0.2.0_all.ipk` | `Beyond-Browser-preview.html` |
 
 The launcher has no Node runtime dependencies. The browser IPK includes a bundled JavaScript service. Live Reader pages require the TV app or `npm run preview`.
 

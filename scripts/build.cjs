@@ -65,6 +65,9 @@ function build(root, target = 'app') {
     const app = path.join(work, 'usr', 'palm', 'applications', id);
     const meta = path.join(work, 'usr', 'palm', 'packages', id);
     stage(source, app);
+    if (target === 'browser') {
+      fs.copyFileSync(require.resolve('hls.js/dist/hls.light.min.js'), path.join(app, 'hls.light.min.js'));
+    }
     for (const name of [main, icon, largeIcon]) {
       if (!/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(name || '') ||
           !fs.statSync(path.join(app, name), { throwIfNoEntry: false })?.isFile()) {

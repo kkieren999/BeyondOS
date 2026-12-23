@@ -183,6 +183,10 @@ async function run() {
     offline.setDefaultTimeout(2500);
     offline.on('pageerror', e => errors.push(e.message));
     await offline.goto(pathToFileURL(path.resolve(__dirname, '../dist/Beyond-Browser-preview.html')).href);
+    await offline.click('#shieldTest');
+    assert.equal(await offline.locator('.timeline .skipped').count(), 3);
+    assert.equal(await offline.evaluate(() => typeof window.Hls), 'function');
+    await offline.keyboard.press('Escape');
     await offline.click('#tour');
     await offline.getByText('Test the blocklist').click();
     assert.match(await offline.innerText('#notice'), /Blocked doubleclick/);

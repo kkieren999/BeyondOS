@@ -50,7 +50,7 @@ function request(url, remaining) {
         headers: {
           Accept: 'text/html,text/plain;q=0.9',
           'Accept-Encoding': 'identity',
-          'User-Agent': 'BeyondBrowser/0.1 (webOS TV; text reader)'
+          'User-Agent': 'BeyondBrowser/0.2 (webOS TV; text reader)'
         }
       }, res => {
         res.on('error', finish);

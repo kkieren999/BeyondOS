@@ -23,7 +23,11 @@
         !host.split('.').every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))) {
       throw new Error(invalid);
     }
-    if (filter.blocked(host)) throw new Error('Blocked ' + host + ' by the ad and tracker list.');
+    if (filter.blocked(host) || root.StreamRules.blocked(url)) {
+      const error = new Error('Blocked ' + host + ' by the ad and tracker list.');
+      error.adBlocked = true;
+      throw error;
+    }
     return url.href;
   }
 

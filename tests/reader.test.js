@@ -131,12 +131,12 @@ test('revalidates every redirect target and limits chains', async t => {
   const redirect = location => ({ status: 307, headers: { location } });
   const { calls } = network(t, [
     redirect('https://127.0.0.1/'), redirect('//doubleclick.net/'), redirect('http://example.org/'),
-    redirect('/a'), redirect('/b'), redirect('/c'), redirect('/d')
+    redirect('/ads/creative.mp4'), redirect('/a'), redirect('/b'), redirect('/c'), redirect('/d')
   ]);
-  for (const message of [/HTTPS/, /blocklist/, /HTTPS/, /too many/]) {
+  for (const message of [/HTTPS/, /blocklist/, /HTTPS/, /blocklist/, /too many/]) {
     assert.match((await read(origin)).errorText, message);
   }
-  assert.equal(calls.length, 7);
+  assert.equal(calls.length, 8);
 });
 
 test('rejects non-text, compressed, partial and oversized responses, preserves literal plain text', async t => {

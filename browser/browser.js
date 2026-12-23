@@ -206,8 +206,8 @@
   function protection() {
     const box = panel('Browsing protection');
     const count = window.BrowserFilter.count.toLocaleString('en-AU');
-    box.appendChild(element('p', 'Beyond checks addresses you open against ' + count +
-      ' ad and tracker domains. Both views block new windows.'));
+    box.appendChild(element('p', 'Beyond checks ' + count +
+      ' ad and tracker domains and known advertising paths. Both views block new windows.'));
     function choose(next) {
       closePanel();
       if (mode === next) return;
@@ -216,7 +216,7 @@
       else { setMode(next); $('query').focus(); }
     }
     box.append(
-      option('Reader', 'Text and links only. Removes scripts, embedded content and many ads. Checks redirects. No video.',
+      option('Reader', 'Removes site scripts and overlays. Opens supported videos in a separate player that filters HLS ad breaks.',
         'ShieldCheck', () => choose('Reader'), 'view'),
       option('Site view', 'Runs site scripts. Ads, tracking, redirects and overlays can appear inside the page. Some sites and players refuse to load.',
         'Globe', () => choose('Site view'), 'view'),
@@ -284,9 +284,9 @@
     box.append(
       element('p', 'Type a website address or search with DuckDuckGo. Bookmarks stay on this device. Open History to revisit an address during this session.'),
       element('h2', 'Reader opens first'),
-      element('p', 'Reader turns a page into text and links. It never runs the site’s JavaScript. It skips images, video and embedded pages. Some promotions can still appear as text.'),
+      element('p', 'Reader displays text, links and published video sources. It skips site scripts, embedded players and many ads. Some promotions can still appear as text.'),
       element('h2', 'Watch a direct video'),
-      element('p', 'Enter an HTTPS link ending in .mp4 or .webm, then select Play video. The built-in player opens the file without running a website.'),
+      element('p', 'Choose a video in Reader or enter an HTTPS link ending in .mp4, .webm or .m3u8. Press Play video. Protected HLS checks requests and skips marked ad breaks in supported on-demand playlists.'),
       element('h2', 'For interactive pages'),
       element('p', 'Choose Site view from the shield menu. A website can load its own ads there, but it cannot open a separate window. Use the pointer to return to the toolbar. Home restores Reader.'),
       element('h2', 'Try the local filter'),
@@ -301,13 +301,49 @@
     );
   }
 
+  function sourcesFor(reply) {
+    if (!Array.isArray(reply.sources)) return [];
+    const sources = [];
+    for (const item of reply.sources.slice(0, 12)) {
+      try {
+        const url = network.address(item.url, false);
+        if (!window.BeyondPlayer.supports(url) || sources.some(source => source.url === url)) continue;
+        const path = new URL(url).pathname;
+        const format = /\.m3u8$/i.test(path) ? 'HLS' : path.split('.').pop().toUpperCase();
+        const name = String(item.label || '').slice(0, 64);
+        sources.push({ url, format, name: name && name !== format ? name : path.split('/').pop() });
+      } catch (_) { /* Discard malformed or blocked entries from the service. */ }
+    }
+    return sources;
+  }
+
+  function showSources(box, sources, excluded) {
+    const group = element('div', '', 'streams');
+    const label = element('div', '', 'streamTitle');
+    label.append(icon('ShieldCheck'), element('strong', 'Protected playback'));
+    if (Number.isInteger(excluded) && excluded > 0) {
+      label.append(element('small', excluded + (excluded === 1 ? ' source hidden' : ' sources hidden')));
+    }
+    group.appendChild(label);
+    for (const source of sources) {
+      const card = button('', () => navigate(source.url, 'Reader'), 'streamCard');
+      const title = element('span', source.name);
+      title.appendChild(element('small', new URL(source.url).hostname));
+      card.append(element('strong', source.format), title, icon('ChevronRight'));
+      group.appendChild(card);
+    }
+    box.appendChild(group);
+  }
+
   async function loadReader(entry, token) {
     article('READER', 'Opening ' + entry.name + '…');
     try {
       const reply = await network.read(entry.url);
       if (token !== generation) return;
       if (!reply || !reply.returnValue) throw new Error((reply && reply.errorText) || 'Reader is unavailable.');
-      if (!reply.blocks || !reply.blocks.length) throw new Error('No readable text found. This page may need JavaScript.');
+      const sources = sourcesFor(reply);
+      const blocks = Array.isArray(reply.blocks) ? reply.blocks : [];
+      if (!blocks.length && !sources.length) throw new Error('No readable text or direct videos found. This page may need its own player.');
       entry.url = network.address(reply.url, false);
       entry.name = reply.title || new URL(entry.url).hostname;
       remember(entry);
@@ -316,10 +352,12 @@
       const summary = reply.blocked ? '  ·  ' + reply.blocked +
         (reply.blocked === 1 ? ' page element removed' : ' page elements removed') : '';
       const box = article(new URL(entry.url).hostname + summary, entry.name);
-      reply.blocks.forEach(block => {
+      if (sources.length) showSources(box, sources, reply.sourcesBlocked);
+      blocks.forEach(block => {
         if (block.type === 'link') {
           try {
             const target = network.address(block.url, false);
+            if (sources.some(source => source.url === target)) return;
             const link = button(block.text, () => navigate(target), 'link');
             link.title = target;
             box.appendChild(link);
@@ -339,6 +377,7 @@
     const token = ++generation;
     const entry = stack[position];
     setMode(entry.mode);
+    $('change').classList.remove('playing');
     $('home').hidden = true;
     $('viewer').hidden = false;
     clearPage();
@@ -354,9 +393,12 @@
     remember(entry);
     if (window.BeyondPlayer.supports(entry.url)) {
       $('change').disabled = true;
-      $('change').querySelector('span').textContent = 'Video';
+      $('change').classList.add('playing');
+      $('change').querySelector('i').className = 'icon i-ShieldCheck';
+      const update = text => { if (token === generation) $('change').querySelector('span').textContent = text; };
+      update(/\.m3u8$/i.test(new URL(entry.url).pathname) ? 'Protected HLS' : 'Video');
       $('requested').hidden = false;
-      stopVideo = window.BeyondPlayer.show($('content'), entry.url);
+      stopVideo = window.BeyondPlayer.show($('content'), entry.url, update);
     } else if (mode === 'Reader') loadReader(entry, token);
     else $('content').appendChild(network.site(entry.url));
   }
@@ -451,6 +493,39 @@
   $('reload').onclick = display;
   $('save').onclick = toggleBookmark;
   $('homeButton').onclick = goHome;
+  function checkProtection() {
+    const box = panel('Streaming protection');
+    box.appendChild(element('p', 'This local test runs the filters on a sample playlist. It makes no network requests.'));
+    const sample = [
+      '#EXTM3U', '#EXT-X-TARGETDURATION:5',
+      '#EXTINF:5,', 'opening.ts',
+      '#EXT-X-CUE-OUT:5', '#EXTINF:5,', 'insert.ts', '#EXT-X-CUE-IN',
+      '#EXTINF:5,', 'https://doubleclick.net/spot.ts',
+      '#EXTINF:5,', 'ads/clip.ts',
+      '#EXTINF:5,', 'ending.ts', '#EXT-X-ENDLIST'
+    ];
+    const tests = [['opening.ts', 'Opening'], ['insert.ts', 'Ad break'],
+      ['doubleclick.net', 'Ad host'], ['ads/clip.ts', 'Ad path'], ['ending.ts', 'Ending']];
+    try {
+      const result = window.BeyondStream.inspect(sample.join('\n'), 'https://example.org/test.m3u8');
+      const row = element('div', '', 'timeline');
+      for (const [pattern, name] of tests) {
+        const skipped = !result.text.includes(pattern);
+        const part = element('div', '', skipped ? 'skipped' : 'kept');
+        part.append(icon(skipped ? 'ShieldBan' : 'Check'), element('span', name),
+          element('small', skipped ? 'Skipped' : 'Kept'));
+        row.appendChild(part);
+      }
+      box.append(row, element('h2', result.removed + ' of 5 test segments removed'));
+    } catch (_) {
+      box.appendChild(element('h2', 'The filter test could not finish.'));
+    }
+    box.append(element('p', 'Open videos from Reader for protected playback. Site view and ads recorded into a video can still show advertising.'));
+    const ok = button('Done', closePanel, 'primary');
+    box.appendChild(ok);
+    ok.focus();
+  }
+  $('shieldTest').onclick = checkProtection;
   $('tour').onclick = () => push({ url: '', name: 'Quick tour', mode: 'Reader' });
   bindAddress($('query'), $('go'));
   bindAddress($('address'), $('visit'));
