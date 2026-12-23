@@ -1,0 +1,24 @@
+.icon { display: inline-block; vertical-align: middle; width: 1.45em; height: 1.45em; background: url(assets/icons.png) no-repeat; background-size: 2300% 100%; flex: none; }
+.i-ShieldCheck { background-position: 0.000000% 0; }
+.i-Bookmark { background-position: 4.545455% 0; }
+.i-History { background-position: 9.090909% 0; }
+.i-Search { background-position: 13.636364% 0; }
+.i-ArrowRight { background-position: 18.181818% 0; }
+.i-ArrowLeft { background-position: 22.727273% 0; }
+.i-House { background-position: 27.272727% 0; }
+.i-RotateCw { background-position: 31.818182% 0; }
+.i-X { background-position: 36.363636% 0; }
+.i-Plus { background-position: 40.909091% 0; }
+.i-Landmark { background-position: 45.454545% 0; }
+.i-BookOpen { background-position: 50.000000% 0; }
+.i-Orbit { background-position: 54.545455% 0; }
+.i-Star { background-position: 59.090909% 0; }
+.i-Trash2 { background-position: 63.636364% 0; }
+.i-Globe { background-position: 68.181818% 0; }
+.i-LockKeyhole { background-position: 72.727273% 0; }
+.i-ShieldBan { background-position: 77.272727% 0; }
+.i-Check { background-position: 81.818182% 0; }
+.i-ChevronRight { background-position: 86.363636% 0; }
+.i-Compass { background-position: 90.909091% 0; }
+.i-BookMarked { background-position: 95.454545% 0; }
+.i-Info { background-position: 100.000000% 0; }

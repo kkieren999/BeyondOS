@@ -4,7 +4,15 @@ A quiet, remote-friendly launcher for LG webOS TVs. Pin up to six apps, name you
 
 ![BeyondOS with an alpine wallpaper, six favourites and five input shortcuts](docs/home.jpg)
 
-**0.1.0 · Developer preview** for the 2021 LG C1 and webOS 6.x. BeyondOS opens as a regular app alongside LG Home. The Home button, startup behaviour, installed apps and system settings stay intact. No root, cloud service or telemetry.
+**0.2.0 · Developer preview** for the 2021 LG C1 and webOS 6.x. BeyondOS opens as a regular app alongside LG Home. The Home button, startup behaviour, installed apps and system settings stay intact. No root, cloud service or telemetry.
+
+## Beyond Browser
+
+[Beyond Browser 0.1.0](docs/browser.md) is a separate TV app with Reader, sandboxed Site view, bookmarks, direct video playback and a local ad and tracker list. Reader removes scripts and many ads. Interactive sites can still show ads inside the page. Install the browser on its own or open it through **All apps → Beyond Browser** in this launcher.
+
+![Beyond Browser home screen](docs/browser.jpg)
+
+See the [browser plan, protection limits and device checks](docs/browser.md#build-plan). After installing dependencies, use `npm run preview` and visit [127.0.0.1:4173/browser/](http://127.0.0.1:4173/browser/) for the live Reader service.
 
 ## Try it on a computer
 
@@ -28,7 +36,7 @@ The browser shows a preview message when you select an app or source. Launch req
 
 ## Build
 
-With Node.js 22 or newer and npm, from the repository root run
+With Node.js 22.13 or newer and npm, from the repository root run
 
 ```sh
 npm ci --ignore-scripts
@@ -37,14 +45,21 @@ npm run build
 npm run export
 ```
 
-The resulting files are `dist/io.github.kkieren999.beyondos_0.1.0_all.ipk` for a TV and `dist/BeyondOS-preview.html` for an offline browser preview. The HTML export has no TV bridge. The package contains the files in `app/` and generated webOS metadata. It has no Node runtime dependencies.
+Build outputs are in `dist/`.
+
+| App | TV package | Computer preview |
+| --- | --- | --- |
+| BeyondOS | `io.github.kkieren999.beyondos_0.2.0_all.ipk` | `BeyondOS-preview.html` |
+| Beyond Browser | `io.github.kkieren999.beyondbrowser_0.1.0_all.ipk` | `Beyond-Browser-preview.html` |
+
+The launcher has no Node runtime dependencies. The browser IPK includes a bundled JavaScript service. Live Reader pages require the TV app or `npm run preview`.
 
 ## Test on a stock LG TV
 
 1. Connect the TV and computer to the same trusted network. Install LG's **Developer Mode** app on the TV, sign in with an LG developer account, turn on **Dev Mode Status**, then let it reboot. See [LG's setup guide](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app).
 2. Reopen Developer Mode, enable **Key Server** and pair the TV from [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop) on your computer. Enter the TV's IP and passphrase locally. Keep those details out of bug reports.
-3. In Dev Manager, open **Apps → Install**, select the IPK and launch BeyondOS. Test a known installed app, then an HDMI input. Press Home to return to LG Home.
-4. To uninstall, remove **BeyondOS** in Dev Manager. No system rollback is needed. Extend your Developer Mode session before it expires to keep development apps. Disabling Developer Mode can remove **all** apps installed through it.
+3. In Dev Manager, open **Apps → Install**, select the desired IPK and launch it. Install both packages to test the launcher shortcut. For BeyondOS, test a known installed app, then an HDMI input. Press Home to return to LG Home.
+4. To uninstall, remove **BeyondOS** or **Beyond Browser** in Dev Manager. No system rollback is needed. Extend your Developer Mode session before it expires to keep development apps. Disabling Developer Mode can remove **all** apps installed through it.
 
 This setup is for unmodified TVs. No firmware change is needed. Developers with LG's CLI can also package the app using `ares-package --no-minify -o dist app` with an existing output directory.
 

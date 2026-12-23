@@ -111,6 +111,7 @@ async function run() {
       ['luna://com.webos.applicationManager/launch', { id: 'com.webos.app.hdmi2' }]);
     await page.click('#apps');
     assert.ok(await page.isVisible('.missing'));
+    assert.ok(await page.isVisible('[data-app="io.github.kkieren999.beyondbrowser"]'));
     await page.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown', { keyCode: 461 })));
     assert.ok(await page.isHidden('#overlay'));
     await press('Escape');

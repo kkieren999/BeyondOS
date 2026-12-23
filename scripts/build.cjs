@@ -1,4 +1,4 @@
-// Build a webOS v2 IPK locally. The TV app has no Node dependencies.
+// Build independent webOS v2 IPKs. Only Beyond Browser includes a JS service.
 const fs = require('node:fs');
 const path = require('node:path');
 const tar = require('tar');
@@ -33,12 +33,31 @@ function archive(cwd, name) {
   }, [name])));
 }
 
-function build(root) {
+// The service ID must appear in packageinfo.json, services.json and the
+// service's package.json. A mismatch leaves the UI unable to call the reader.
+function addReader(work, appId) {
+  const id = appId + '.reader';
+  const dir = path.join(work, 'usr', 'palm', 'services', id);
+  require('../browser-service/bundle.cjs').stageService(dir);
+  const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'services.json'), 'utf8'));
+  if (pkg.name !== id || manifest.id !== id || !Array.isArray(manifest.services) ||
+      !manifest.services.some(service => service.name === id)) {
+    throw new Error('Expected reader service ' + id);
+  }
+  if (pkg.main !== 'service.js' || !fs.lstatSync(path.join(dir, pkg.main)).isFile()) {
+    throw new Error('Invalid reader entry point');
+  }
+  return id;
+}
+
+function build(root, target = 'app') {
+  if (target !== 'app' && target !== 'browser') throw new Error('Unknown build target');
   const dist = path.join(root, 'dist');
   fs.mkdirSync(dist, { recursive: true });
   const work = fs.mkdtempSync(path.join(dist, 'build-'));
   try {
-    const source = path.join(root, 'app');
+    const source = path.join(root, target);
     const { id, version, main, icon, largeIcon } = JSON.parse(fs.readFileSync(path.join(source, 'appinfo.json'), 'utf8'));
     if (!/^[a-z][a-z0-9.-]+$/.test(id || '') || !/^\d+\.\d+\.\d+$/.test(version || '')) {
       throw new Error('Invalid app ID or version in appinfo.json');
@@ -53,14 +72,16 @@ function build(root) {
       }
     }
     fs.mkdirSync(meta, { recursive: true });
-    fs.writeFileSync(path.join(meta, 'packageinfo.json'), JSON.stringify({ id, version, app: id }, null, 2) + '\n');
+    const info = { id, version, app: id };
+    if (target === 'browser') info.services = [addReader(work, id)];
+    fs.writeFileSync(path.join(meta, 'packageinfo.json'), JSON.stringify(info, null, 2) + '\n');
     const bytes = fs.readdirSync(path.join(work, 'usr'), { recursive: true, withFileTypes: true })
       .filter(entry => entry.isFile()).reduce((sum, entry) =>
         sum + fs.statSync(path.join(entry.parentPath, entry.name)).size, 0);
     fs.writeFileSync(path.join(work, 'control'), [
       'Package: ' + id, 'Version: ' + version, 'Section: misc', 'Priority: optional',
       'Architecture: all', 'Installed-Size: ' + bytes, 'Maintainer: BeyondOS',
-      'Description: BeyondOS launcher for LG webOS TV',
+      'Description: ' + (target === 'browser' ? 'Beyond Browser' : 'BeyondOS launcher') + ' for LG webOS TV',
       'webOS-Package-Format-Version: 2', 'webOS-Packager-Version: ' + version, ''
     ].join('\n'));
     const filename = id + '_' + version + '_all.ipk';
@@ -76,5 +97,8 @@ function build(root) {
   }
 }
 
-if (require.main === module) console.log('Created', build(path.resolve(__dirname, '..')));
+if (require.main === module) {
+  const root = path.resolve(__dirname, '..');
+  for (const target of ['app', 'browser']) console.log('Created', build(root, target));
+}
 module.exports = { build, stage };

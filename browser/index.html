@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https:; media-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Beyond Browser</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="icons.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="filter.js"></script>
+  <script defer src="network.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="browser.js"></script>
+</head>
+<body>
+  <main id="home">
+    <header>
+      <div class="brand"><img src="assets/mark.png" alt="">Beyond <span>Browser</span></div>
+      <div id="tools">
+        <button class="mode" id="protection" aria-label="Protection settings"><i class="icon i-ShieldCheck"></i><span>Reader</span></button>
+        <button id="bookmarks" aria-label="Bookmarks" title="Bookmarks"><i class="icon i-Bookmark"></i></button>
+        <button id="history" aria-label="History" title="History"><i class="icon i-History"></i></button>
+      </div>
+    </header>
+    <div id="centre">
+      <div id="clock"><span id="time"></span><span id="period"></span></div>
+      <div id="date"></div>
+      <div id="search" class="address">
+        <i class="icon i-Search"></i>
+        <input id="query" type="text" placeholder="Search or enter a web address" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" aria-label="Search or enter a web address">
+        <button id="go" aria-label="Go"><i class="icon i-ArrowRight"></i></button>
+      </div>
+      <nav id="shortcuts" aria-label="Shortcuts"></nav>
+    </div>
+    <button id="tour"><i class="icon i-Info"></i>Quick tour</button>
+  </main>
+  <main id="viewer" hidden>
+    <nav id="toolbar" aria-label="Browser controls">
+      <button id="back" aria-label="Back" title="Back"><i class="icon i-ArrowLeft"></i></button>
+      <button id="forward" aria-label="Forward" title="Forward"><i class="icon i-ArrowRight"></i></button>
+      <button id="homeButton" aria-label="Home" title="Home"><i class="icon i-House"></i></button>
+      <button id="reload" aria-label="Reload" title="Reload original address"><i class="icon i-RotateCw"></i></button>
+      <div class="address">
+        <span id="requested" hidden>Opened</span>
+        <input id="address" type="text" maxlength="2048" aria-label="Requested address" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="visit" aria-label="Open address"><i class="icon i-ArrowRight"></i></button>
+      </div>
+      <button id="save" aria-label="Bookmark page" title="Bookmark requested address"><i class="icon i-Bookmark"></i></button>
+      <button id="change" class="mode" aria-label="Change view"><i class="icon i-ShieldCheck"></i><span>Reader</span></button>
+    </nav>
+    <div id="content" aria-live="polite"></div>
+  </main>
+  <div id="overlay" hidden>
+    <section role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+      <header><h1 id="panelTitle"></h1><button id="close" aria-label="Close"><i class="icon i-X"></i></button></header>
+      <div id="panel"></div>
+    </section>
+  </div>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "id": "io.github.kkieren999.beyondbrowser.reader",
+  "engine": "node",
+  "services": [
+    {
+      "name": "io.github.kkieren999.beyondbrowser.reader",
+      "description": "Beyond Browser reader",
+      "commands": [
+        { "name": "read", "public": false }
+      ]
+    }
+  ]
+}

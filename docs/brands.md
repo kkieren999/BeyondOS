@@ -4,6 +4,7 @@ BeyondOS bundles transparent PNGs so the launcher can display shortcuts offline.
 
 | Asset in `app/assets/brands/` | Source | Rendering |
 | --- | --- | --- |
+| `beyondbrowser.png` | [Beyond Browser](../browser/assets/mark.png) | Original orbit mark |
 | `netflix.png` | [SVG Logos, Netflix](https://icon-sets.iconify.design/logos/netflix/) | Red wordmark |
 | `youtube.png` | [SVG Logos, YouTube](https://icon-sets.iconify.design/logos/youtube/) | Red and charcoal wordmark |
 | `spotify.png` | [SVG Logos, Spotify](https://icon-sets.iconify.design/logos/spotify/) | Green wordmark |

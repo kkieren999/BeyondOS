@@ -1,0 +1,7 @@
+{
+  "name": "io.github.kkieren999.beyondbrowser.reader",
+  "version": "0.1.0",
+  "private": true,
+  "main": "service.js",
+  "description": "Extract plain text and HTTPS links for Beyond Browser."
+}

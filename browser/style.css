@@ -1,0 +1,101 @@
+@font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-weight:100 900}
+* { box-sizing:border-box }
+html { font-size:1vw; color:#f7fffd; background:#09161d; font-family:Inter,sans-serif; --mint:#84ffda }
+body,main { margin:0; height:100vh; overflow:hidden }
+[hidden] { display:none!important }
+button,input { font:inherit; color:inherit; background:none; border:none; outline:none }
+button { display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; border-radius:4rem; transition:background .12s, transform .12s }
+button:disabled { opacity:.33; cursor:default }
+button:hover:enabled { background-color:#ffffff29 }
+button:focus, input:focus { box-shadow:0 0 0 .18rem #07272c,0 0 0 .4rem var(--mint) }
+input { min-width:0; flex:1 }
+i { pointer-events:none }
+#home { position:relative; background:linear-gradient(180deg,#00151c44,transparent 30%,#00111e22 58%,#00071455), url(assets/aurora.jpg) center/cover }
+header,#tools,#toolbar,.brand,.address,.row { display:flex; align-items:center }
+header { justify-content:space-between }
+#home header { padding:2.6rem 3.7rem }
+.brand { font-size:1.74rem; font-weight:670; letter-spacing:-.065rem; text-shadow:0 .1rem .8rem #061920 }
+.brand span { font-weight:410; margin-left:.42rem }
+.brand img { width:3.35rem; margin-right:.75rem }
+#tools button,#toolbar>button,#close { font-size:1.22rem; height:3.72rem; min-width:3.72rem; margin-left:.85rem; border:1px solid #ffffff38; background-color:#03161fc9 }
+#tools button:hover,#toolbar>button:hover:enabled,#close:hover { background-color:#21434e }
+.mode { font-weight:550; padding:0 1.36rem }
+.mode i { filter:brightness(0) saturate(100%) invert(95%) sepia(55%) saturate(729%) hue-rotate(80deg); margin-right:.52rem }
+.mode.site i { filter:none }
+#centre { position:absolute; width:100%; top:23%; text-align:center; text-shadow:0 .15rem 1.3rem #001721 }
+#clock { font-weight:530; line-height:1.05; letter-spacing:-.46rem; font-size:7.65rem }
+#period { font-size:2.12rem; font-weight:480; letter-spacing:-.06rem; margin-left:.67rem }
+#date { margin:.65rem auto 2.65rem; font-size:1.54rem; letter-spacing:.015rem; font-weight:460 }
+.address { font-size:1.46rem; letter-spacing:-.024rem; width:53rem; height:5.16rem; border-radius:5rem; margin:auto; background:#f8fcfc; color:#122a35; padding:0 .57rem 0 1.82rem; box-shadow:0 .5rem 2rem #0003 }
+.address:focus-within { box-shadow:0 0 0 .21rem #06262a99,0 0 0 .415rem var(--mint),0 1rem 3rem #00162066 }
+.address>.icon,.address button .icon { filter:brightness(0) saturate(100%) invert(13%) sepia(11%) saturate(1852%) hue-rotate(147deg) }
+.address>.icon { opacity:.76; margin-right:1.13rem }
+.address input { box-shadow:none; height:90%; margin-right:.65rem }
+.address input::placeholder { color:#536671 }
+.address button { background:#73f0c5; width:4rem; height:4rem }
+.address button:hover { background:#51deac }
+#shortcuts { display:flex; justify-content:center; margin-top:3.15rem }
+.tile { width:9.1rem; font-size:1.15rem; font-weight:550; display:flex; flex-direction:column; text-shadow:0 .14rem .36rem #00151e,0 .2rem .7rem #00151e; border-radius:1rem }
+.tile>span { background:#173847; width:5.45rem; height:5.45rem; display:flex; align-items:center; justify-content:center; font-size:2rem; border-radius:1.53rem; border:1px solid #ffffff42; box-shadow:0 .3rem 1.1rem #0002; margin-bottom:.94rem; text-shadow:none; transition:transform .12s }
+.tile small { display:block; text-align:center; font-size:inherit; width:8.85rem; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.tile:focus,.tile:hover:enabled { box-shadow:none; background:none }
+.tile:focus>span,.tile:hover>span { transform:scale(1.08); box-shadow:0 0 0 .2rem #041e26,0 0 0 .41rem var(--mint) }
+.tile .wiki { font:3.75rem Georgia,serif; color:#172531; background:#fafafa }
+.tile .archive { background:linear-gradient(150deg,#565c67,#23282d) }
+.tile .books { background:linear-gradient(140deg,#ff9965,#e25431) }
+.tile .space { background:linear-gradient(140deg,#5e92ff,#2843be) }
+.tile .add { background:#071d29a8 }
+.tile .pinned { background:linear-gradient(145deg,#018479,#035663) }
+#tour { position:absolute; left:3.8rem; bottom:2.85rem; font-weight:490; font-size:1.14rem; text-shadow:0 .15rem .5rem #000; padding:.36rem .5rem }
+#tour i { margin-right:.58rem }
+#toolbar { height:5.7rem; padding:0 1.2rem; background:#0d212a; border-bottom:1px solid #ffffff22 }
+#toolbar>button { margin:0 .64rem 0 0; font-size:1.13rem; min-width:3.25rem; height:3.25rem; border-color:transparent; background-color:transparent }
+#toolbar button.mode { background:#183a43; margin-right:0 }
+#toolbar .address { width:auto; flex:1; height:3.33rem; padding:0 .3rem 0 1.35rem; font-size:1.23rem; margin:0 .8rem }
+#toolbar .address button { height:2.73rem; width:2.73rem }
+#requested { margin-right:.8rem; font-weight:700; color:#296e67 }
+#save.active { background:#118364 }
+#content { height:calc(100vh - 5.7rem); overflow-y:auto; scrollbar-width:thin }
+iframe { display:block; width:100%; height:100%; background:white; border:none }
+article { max-width:68rem; padding:3.65rem 2rem 7rem; margin:auto; line-height:1.62; overflow-wrap:anywhere; font-size:1.54rem; color:#dae9ed }
+h1,h2 { color:white; letter-spacing:-.045em; line-height:1.22 }
+h1 { font-size:2.78rem; margin:1.2rem 0 1.8rem }
+h2 { font-size:2rem; margin:2.1rem 0 .7rem }
+article p { margin:1rem 0 }
+article .eyebrow { color:var(--mint); font-size:1.22rem; letter-spacing:.015em }
+article .link { display:block; text-align:left; color:var(--mint); border-radius:.45rem; padding:.25rem .42rem; margin:.52rem 0; max-width:100%; overflow-wrap:anywhere; text-decoration:underline }
+.primary { background:var(--mint); color:#06242a; padding:.9rem 1.6rem; font-weight:620; font-size:1.32rem; margin:1rem .95rem 0 0 }
+.primary:hover:enabled { background:#baffea }
+#overlay { position:fixed; top:0; left:0; right:0; bottom:0; z-index:2; display:flex; align-items:center; justify-content:center; background:#00101bd1 }
+section { background:#11262f; border:1px solid #ffffff38; border-radius:2rem; padding:2.25rem; width:50rem; max-height:91vh; display:flex; flex-direction:column; box-shadow:0 1rem 6rem #0005 }
+section header { margin-bottom:.73rem; flex:none }
+section h1 { font-size:2.05rem; margin:0 }
+#panel { overflow:auto; padding:.55rem; margin:0 -.55rem; font-size:1.34rem; line-height:1.52 }
+#panel p { color:#c4d6df; margin:.4rem 0 1.12rem }
+#panel .item,#panel input { display:flex; text-align:left; width:100%; align-items:center; justify-content:flex-start; background:#203944; border-radius:1rem; padding:1.08rem 1.27rem; margin:.5rem 0; min-width:0 }
+#panel .item:hover { background:#2d5160 }
+#panel .item i { margin-right:1.15rem; color:var(--mint) }
+#panel .item span,#panel .item small { overflow:hidden; text-overflow:ellipsis }
+#panel .item span { font-weight:590; white-space:nowrap }
+#panel small { display:block; font-size:1.17rem; font-weight:400; color:#bfd1db }
+#panel .view span { white-space:normal }
+#panel .row .remove { padding:1.05rem; margin-left:.68rem }
+#panel input::placeholder { color:#bdcdd8 }
+#notice { position:fixed; bottom:2.7rem; left:50%; transform:translateX(-50%); z-index:4; padding:1rem 1.65rem; border-radius:1rem; background:#e4fff7; color:#072928; font-size:1.27rem; font-weight:550; box-shadow:0 .5rem 2rem #00172066 }
+@media (max-aspect-ratio: 3/2) {
+  html { font-size:1.16vw }
+  #centre { top:24% }
+}
+@media (max-aspect-ratio: 4/5) {
+  html { font-size:1.45vw }
+  #centre { top:30% }
+  .address { width:58rem }
+  #shortcuts { max-width:56rem; margin:3rem auto; flex-wrap:wrap }
+  .tile { margin-bottom:2rem }
+}
+.player { position:relative; height:100%; background:black }
+.player video { width:100%; height:100%; display:block }
+.player>div { position:absolute; top:0; left:0; width:100%; height:100%; background:#081920; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4rem }
+.player h1 { max-width:85%; overflow-wrap:anywhere; max-height:13.5rem; overflow:hidden }
+.player p { max-width:50rem; color:#b8ced3; font-size:1.4rem; line-height:1.5 }
+.player .primary { margin:0 0 1rem }

@@ -10,8 +10,9 @@
     ['spotify-beehive', 'Spotify', 'spotify'],
     ['cdp-30', 'Plex', 'plex'],
     ['org.jellyfin.webos', 'Jellyfin', 'jellyfin'],
-    ['com.webos.app.browser', 'Web Browser', 'browser']
-  ].map(([id, name, art], index) => ({ id, name, art, logo: index < 7 }));
+    ['com.webos.app.browser', 'Web Browser', 'browser'],
+    ['io.github.kkieren999.beyondbrowser', 'Beyond Browser', 'beyondbrowser']
+  ].map(([id, name, art], index) => ({ id, name, art, logo: index < 7 || art === 'beyondbrowser' }));
   const sources = ['Live TV', 'HDMI 1', 'HDMI 2', 'HDMI 3', 'HDMI 4'].map((name, i) => ({
     name, id: 'com.webos.app.' + (i ? 'hdmi' + i : 'livetv'),
     icon: i ? 'HdmiPort' : 'Tv'

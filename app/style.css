@@ -100,6 +100,8 @@ h1, h2 { font-size: 1.8rem; font-weight: 590; letter-spacing: -.045rem; }
 .jellyfin { background: linear-gradient(145deg,#914db1,#384baf); }
 .twitch { background: #673ab9; }
 .browser { background: #186492; }
+.beyondbrowser { background: linear-gradient(115deg, #0a464a, #02232e); }
+.tile.beyondbrowser img { max-height: 73%; }
 .inputs { margin-top: 2.62rem; }
 .inputs .heading { margin-bottom: 1.03rem; }
 .sources { grid-template-columns: repeat(5, minmax(0,1fr)); }

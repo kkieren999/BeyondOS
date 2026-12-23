@@ -327,13 +327,13 @@
       button('Input names', () => renameInputs(), 'option', 'HdmiPort', 'Edit')
     ];
     if (prefs.custom.length) buttons.push(button('Remove shortcuts', manageShortcuts, 'option', 'Trash2', String(prefs.custom.length)));
-    buttons.push(button('About BeyondOS', about, 'option', 'Info', '0.1.0'));
+    buttons.push(button('About BeyondOS', about, 'option', 'Info', '0.2.0'));
     list(content, buttons);
     buttons[index || 0].focus();
   }
 
   function about() {
-    panel('BeyondOS 0.1.0', false, () => settings());
+    panel('BeyondOS 0.2.0', false, () => settings());
     content.append(hint(tv.isTV ? 'webOS bridge detected. App and input availability depends on this TV.'
       : 'Browser preview. App and HDMI shortcuts need an LG TV.'),
     hint('Use the arrow keys and OK to choose an item. Back or Escape returns to the previous screen.'),

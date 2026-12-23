@@ -1,0 +1,21 @@
+Beyond Browser • Domain data acknowledgements
+
+The list in filter.js combines these two sources. Beyond Browser keeps
+valid ASCII DNS hostnames, lowercases and sorts them, removes duplicates
+and entries already covered by a parent domain, and extends each retained
+rule to cover subdomains. Neither project endorses Beyond Browser.
+
+AdAway default blocklist
+Contributions by Kicelo, Dominik Schuermann and the AdAway contributors.
+Project: https://github.com/AdAway/adaway.github.io/
+Source: https://raw.githubusercontent.com/AdAway/adaway.github.io/master/hosts.txt
+History: https://github.com/AdAway/adaway.github.io/commits/master
+Licensed under Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+https://creativecommons.org/licenses/by/3.0/
+
+Peter Lowe's Ad and tracking server list
+Peter Lowe, pgl@yoyo.org
+Project and permission: https://pgl.yoyo.org/adservers/
+Source: https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&mimetype=plaintext&useip=0.0.0.0
+The author expressly allows combining this list with others and sharing
+the merged list online (see "submit a hostname for the list").
