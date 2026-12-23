@@ -1,0 +1,37 @@
+/* Local Lucide sprite. See assets/lucide-LICENSE.txt. */
+.i { display: inline-block; width: 1.3em; height: 1.3em; background: url("assets/icons.png") no-repeat; background-size: 3500% 100%; flex-shrink: 0; }
+.i-Settings { background-position: 0% 0; }
+.i-Search { background-position: 2.94118% 0; }
+.i-LayoutGrid { background-position: 5.88235% 0; }
+.i-Pencil { background-position: 8.82353% 0; }
+.i-TvMinimal { background-position: 11.76471% 0; }
+.i-HdmiPort { background-position: 14.70588% 0; }
+.i-Plus { background-position: 17.64706% 0; }
+.i-Check { background-position: 20.58824% 0; }
+.i-X { background-position: 23.52941% 0; }
+.i-ChevronRight { background-position: 26.47059% 0; }
+.i-ChevronLeft { background-position: 29.41176% 0; }
+.i-Star { background-position: 32.35294% 0; }
+.i-Globe { background-position: 35.29412% 0; }
+.i-Gamepad2 { background-position: 38.23529% 0; }
+.i-Monitor { background-position: 41.17647% 0; }
+.i-Clock3 { background-position: 44.11765% 0; }
+.i-Image { background-position: 47.05882% 0; }
+.i-ArrowLeft { background-position: 50% 0; }
+.i-ArrowRight { background-position: 52.94118% 0; }
+.i-Trash2 { background-position: 55.88235% 0; }
+.i-MoveHorizontal { background-position: 58.82353% 0; }
+.i-Moon { background-position: 61.76471% 0; }
+.i-Power { background-position: 64.70588% 0; }
+.i-Info { background-position: 67.64706% 0; }
+.i-RotateCcw { background-position: 70.58824% 0; }
+.i-RadioTower { background-position: 73.52941% 0; }
+.i-Cable { background-position: 76.47059% 0; }
+.i-Tv { background-position: 79.41176% 0; }
+.i-SlidersHorizontal { background-position: 82.35294% 0; }
+.i-ArrowUp { background-position: 85.29412% 0; }
+.i-ArrowDown { background-position: 88.23529% 0; }
+.i-CircleHelp { background-position: 91.17647% 0; }
+.i-SunMedium { background-position: 94.11765% 0; }
+.i-CirclePlay { background-position: 97.05882% 0; }
+.i-House { background-position: 100% 0; }
