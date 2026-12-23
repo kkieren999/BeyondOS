@@ -9,13 +9,19 @@
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="icons.css">
   <link rel="stylesheet" href="style.css">
+  <script defer src="boot.js"></script>
   <script defer src="tv.js"></script>
   <script defer src="model.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <div class="scenery" aria-hidden="true"></div>
-  <main id="home">
+  <section id="startup" role="status" aria-live="polite">
+    <h1>BeyondOS</h1>
+    <p id="startup-status">Starting launcher 0.2.1…</p>
+    <p class="startup-help">If this message remains on screen, take a photo and return to LG Home.</p>
+  </section>
+  <main id="home" hidden>
     <header>
       <div class="brand"><img src="assets/mark.png" alt="">Beyond<span>OS</span></div>
       <nav aria-label="Launcher">
@@ -53,3 +59,4 @@
   <div id="idle" hidden aria-hidden="true"></div>
 </body>
 </html>
+

@@ -65,6 +65,9 @@ function build(root, target = 'app') {
     const app = path.join(work, 'usr', 'palm', 'applications', id);
     const meta = path.join(work, 'usr', 'palm', 'packages', id);
     stage(source, app);
+    if (target === 'app') {
+      fs.writeFileSync(path.join(app, main), require('./bundle-launcher.cjs')(source));
+    }
     if (target === 'browser') {
       fs.copyFileSync(require.resolve('hls.js/dist/hls.light.min.js'), path.join(app, 'hls.light.min.js'));
     }
@@ -105,3 +108,4 @@ if (require.main === module) {
   for (const target of ['app', 'browser']) console.log('Created', build(root, target));
 }
 module.exports = { build, stage };
+

@@ -4,7 +4,7 @@ A quiet, remote-friendly launcher for LG webOS TVs. Pin up to six apps, name you
 
 ![BeyondOS with an alpine wallpaper, six favourites and five input shortcuts](docs/home.jpg)
 
-**0.2.0 · Developer preview** for the 2021 LG C1 and webOS 6.x. BeyondOS opens as a regular app alongside LG Home. The Home button, startup behaviour, installed apps and system settings stay intact. No root, cloud service or telemetry.
+**0.2.1 · LG C1 compatibility build** for the 2021 LG C1 and webOS 6.x. BeyondOS opens as a regular app alongside LG Home. The Home button, startup behaviour, installed apps and system settings stay intact. No root, cloud service or telemetry.
 
 ## Beyond Browser
 
@@ -49,10 +49,10 @@ Build outputs are in `dist/`.
 
 | App | TV package | Computer preview |
 | --- | --- | --- |
-| BeyondOS | `io.github.kkieren999.beyondos_0.2.0_all.ipk` | `BeyondOS-preview.html` |
+| BeyondOS | `io.github.kkieren999.beyondos_0.2.1_all.ipk` | `BeyondOS-preview.html` |
 | Beyond Browser | `io.github.kkieren999.beyondbrowser_0.2.0_all.ipk` | `Beyond-Browser-preview.html` |
 
-The launcher has no Node runtime dependencies. The browser IPK includes a bundled JavaScript service. Live Reader pages require the TV app or `npm run preview`.
+The launcher has no Node runtime dependencies. The 0.2.1 IPK embeds its stylesheet, scripts, wallpaper, font and app artwork into its entry-point HTML, with a startup diagnostic if initialisation fails. The browser package remains at 0.2.0. The browser IPK includes a bundled JavaScript service. Live Reader pages require the TV app or `npm run preview`.
 
 ## Test on a stock LG TV
 
@@ -65,7 +65,7 @@ This setup is for unmodified TVs. No firmware change is needed. Developers with 
 
 ## Test status and limitations
 
-The home screen was rendered in desktop Chromium 79. Automated tests cover directional navigation, editing, storage, idle wake, package contents and simulated TV responses. The IPK was inspected with LG's CLI. **Physical TV testing is still pending.** The Magic Remote, on-screen keyboard, HDMI switching, per-app launch permissions and behaviour after standby need verification on a C1.
+The extracted 0.2.1 IPK entry point was rendered as an isolated local file in desktop Chromium 79 at 1280×720, 1920×1080 and 3840×2160, with no separate asset requests. Directional key names and numeric remote key codes, app and input shortcuts with a mocked bridge, the app list and Settings were checked. Automated tests cover directional navigation, editing, storage, idle wake, package contents and simulated TV responses. The IPK was inspected with LG's CLI. **Physical TV testing is still pending.** The Magic Remote, on-screen keyboard, HDMI switching, per-app launch permissions and behaviour after standby need verification on a C1.
 
 The launcher uses [Application Manager](https://webostv.developer.lge.com/develop/references/application-manager) to check individual IDs with `getAppLoadStatus` and request launches with `launch`. The shortcut catalogue is curated, not a full installed-app scan. IDs and permissions vary by firmware and region. A missing or blocked shortcut does not change the TV. If a check fails, the app remains selectable.
 
@@ -86,3 +86,4 @@ Set `CHROMIUM_PATH` to use an existing Chromium binary. For a device report, inc
 - [scripts/](scripts/) contains the local preview, HTML export and IPK packaging tools.
 
 [Shortcut artwork and credits](docs/brands.md) · [Inter licence](app/assets/inter-LICENSE.txt) · [Lucide licence](app/assets/lucide-LICENSE.txt). The alpine wallpaper was generated for BeyondOS. BeyondOS is an independent project with no affiliation to LG or the streaming services.
+

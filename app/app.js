@@ -83,6 +83,9 @@
     if (item.logo) {
       const image = el('img');
       image.alt = '';
+      image.onerror = function () {
+        if (image.parentNode) image.parentNode.replaceChild(el('span', 'plain', item.name), image);
+      };
       image.src = 'assets/brands/' + item.art + '.png';
       b.append(image);
     } else {
@@ -327,13 +330,13 @@
       button('Input names', () => renameInputs(), 'option', 'HdmiPort', 'Edit')
     ];
     if (prefs.custom.length) buttons.push(button('Remove shortcuts', manageShortcuts, 'option', 'Trash2', String(prefs.custom.length)));
-    buttons.push(button('About BeyondOS', about, 'option', 'Info', '0.2.0'));
+    buttons.push(button('About BeyondOS', about, 'option', 'Info', '0.2.1'));
     list(content, buttons);
     buttons[index || 0].focus();
   }
 
   function about() {
-    panel('BeyondOS 0.2.0', false, () => settings());
+    panel('BeyondOS 0.2.1', false, () => settings());
     content.append(hint(tv.isTV ? 'webOS bridge detected. App and input availability depends on this TV.'
       : 'Browser preview. App and HDMI shortcuts need an LG TV.'),
     hint('Use the arrow keys and OK to choose an item. Back or Escape returns to the previous screen.'),
@@ -369,9 +372,10 @@
 
   function navigate(event) {
     const keyName = event.key;
+    const keyCode = event.keyCode || event.which;
     const current = document.activeElement;
     const typing = current.tagName === 'INPUT';
-    if (keyName === 'Escape' || event.keyCode === 461 || (!typing && keyName === 'Backspace')) {
+    if (keyName === 'Escape' || keyCode === 461 || keyName === 'GoBack' || keyName === 'BrowserBack' || (!typing && keyName === 'Backspace')) {
       event.preventDefault();
       if (!event.repeat) back();
       return;
@@ -384,7 +388,7 @@
       buttons[index].focus();
       return;
     }
-    if (keyName === 'Enter' || event.keyCode === 13) {
+    if (keyName === 'Enter' || keyCode === 13 || keyName === 'OK') {
       event.preventDefault();
       if (!event.repeat) {
         if (typing) {
@@ -396,7 +400,9 @@
       }
       return;
     }
-    const direction = { 37: 'left', 38: 'up', 39: 'right', 40: 'down' }[event.keyCode];
+    const direction = { ArrowLeft: 'left', ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down',
+      Left: 'left', Up: 'up', Right: 'right', Down: 'down' }[keyName] ||
+      { 37: 'left', 38: 'up', 39: 'right', 40: 'down' }[keyCode];
     if (!direction || (typing && (direction === 'left' || direction === 'right'))) return;
     event.preventDefault();
     const buttons = controls();
@@ -445,11 +451,14 @@
   document.addEventListener('wheel', wake, true);
   document.addEventListener('visibilitychange', () => { wake(); clock(); });
   document.addEventListener('mousemove', event => {
-    const button = event.target.closest('button:enabled');
+    const button = event.target.closest && event.target.closest('button:enabled');
     if (button && document.activeElement !== button && document.activeElement.tagName !== 'INPUT') button.focus({ preventScroll: true });
   });
   home();
+  $('home').hidden = false;
+  $('startup').hidden = true;
   favourites.firstChild.focus();
   wake();
   setInterval(clock, 10000);
 })();
+

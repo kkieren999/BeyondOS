@@ -177,3 +177,38 @@ label input { margin-top: .65rem; }
 }
 .done { display: flex; justify-content: flex-end; margin-top: 1.9rem; }
 .tile > .i { margin-right: .65rem; }
+
+
+/* The TV renders at a 1920x1080 logical resolution, including on a 4K panel.
+   Fit the shorter axis if the reported viewport is wider than 16:9. */
+@media (min-aspect-ratio: 16/9) {
+  html { font-size: 1.7777778vh; }
+  main { min-height: 0; }
+}
+.scenery { background-color: #0b1424; }
+#startup {
+  position: relative;
+  margin: 12vh auto;
+  max-width: 44rem;
+  padding: 3rem;
+  border: 2px solid #708ba8;
+  background: #111d2e;
+  border-radius: 1.2rem;
+}
+#startup h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+#startup-status { font-size: 1.6rem; overflow-wrap: break-word; }
+.startup-help { margin-top: 1.5rem; color: #d5dfed; }
+/* Prevent a browser's native directional scroll from moving the TV home canvas. */
+@media (min-aspect-ratio: 3/2) {
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+}
+/* Keep focus visible even on TV GPUs with unreliable box shadows. */
+button:focus, input:focus { outline: 2px solid white; outline-offset: 2px; }
+
+@supports not (display: grid) {
+  .tiles, .sources, .library, .options { display: flex; flex-wrap: wrap; }
+  .tiles > * { width: 15%; margin: .4rem; }
+  .sources > * { width: 18%; margin: .4rem; }
+  .library > * { width: 23%; margin: .4rem; }
+  .options > * { width: 100%; margin-bottom: .8rem; }
+}
